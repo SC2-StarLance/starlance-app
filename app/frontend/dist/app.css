@@ -985,9 +985,10 @@ h2 {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 .mm-eyebrow {
-  margin: 0 0 4px;
-  font-size: 13px;
-  letter-spacing: 0.15em;
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ice);
 }
@@ -1180,30 +1181,29 @@ h2 {
 .mm-flavor {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
+  align-items: center;
+  gap: 4px;
   margin-top: 0;
-  font-size: 17px;
+  font-size: 19px;
   color: var(--soft);
 }
 .mm-flavor .mm-vs-line { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .mm-flavor .mm-vs-mid {
-  align-self: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   line-height: 1;
 }
-.mm-flavor .mm-race { width: 18px; height: 18px; }
-.mm-flavor .mm-league { width: 20px; height: 20px; }
+.mm-flavor .mm-race { width: 20px; height: 20px; }
+.mm-flavor .mm-league { width: 22px; height: 22px; }
 .mm-flavor .mm-race-name { font-weight: 600; }
 .mm-flavor .mm-rating { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .mm-h2h {
   display: block;
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
@@ -1264,7 +1264,7 @@ h2 {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
 }
@@ -1278,8 +1278,8 @@ h2 {
 }
 .mm-verdict.join { color: var(--soft); }
 .mm-verdict-region {
-  margin-left: 2px;
-  font-size: 14px;
+  margin-left: 10px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--soft);

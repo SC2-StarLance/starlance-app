@@ -689,7 +689,7 @@ function fillReady(p, acc) {
   if (regionText) {
     const reg = document.createElement("span");
     reg.className = "mm-verdict-region";
-    reg.textContent = " \u00b7 " + regionText;
+    reg.textContent = regionText;
     $("mmVerdict").appendChild(reg);
   }
   $("mmVerdict").classList.toggle("join", !iHost);
