@@ -591,10 +591,6 @@ function fillReady(p, acc) {
   const hostName = (p.host && (p.host.display_name || p.host.name)) || "";
   const hostTag = (p.host && p.host.battletag) || "";
   const iHost = !!(p.host && boot.id && p.host.user_id === boot.id);
-  const mePlayer = p.player_a && boot.id && p.player_a.user_id === boot.id
-    ? p.player_a
-    : (p.player_b && boot.id && p.player_b.user_id === boot.id ? p.player_b : null);
-  const meTag = (mePlayer && mePlayer.battletag) || "";
   const map = p.map || {};
   const realMapName = acc.map_name || map.name || "";
   const mapName = realMapName || "the drafted map";
@@ -629,11 +625,6 @@ function fillReady(p, acc) {
   nameFlag.className = "mm-flag";
   nameFlag.textContent = flagOf(opp && opp.country) || flag || "";
   $("mmOpp").appendChild(nameFlag);
-  const meRow = $("mmMe") ? $("mmMe").closest(".mm-fact") : null;
-  if ($("mmMe")) {
-    $("mmMe").textContent = meTag;
-    if (meRow) meRow.classList.toggle("hidden", !meTag);
-  }
   const oppIsA = !!(p.player_a && opp && p.player_a.user_id === opp.user_id);
   const oppRace = oppIsA ? p.race : p.race_b;
   const oppRating = oppIsA ? p.rating_a : p.rating_b;
