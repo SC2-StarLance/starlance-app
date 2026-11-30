@@ -1181,48 +1181,53 @@ h2 {
 .mm-flavor {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  margin-top: 0;
-  font-size: 19px;
+  align-items: stretch;
+  gap: 3px;
+  width: max-content;
+  margin: 0 auto 2px;
   color: var(--soft);
 }
-.mm-flavor .mm-vs-line { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.mm-flavor .mm-vs-mid {
-  font-size: 12px;
+.mm-player {
+  display: grid;
+  grid-template-columns: 118px auto;
+  align-items: center;
+  gap: 8px;
+}
+.mm-player-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  line-height: 1;
+  color: #eaf2ff;
+}
+.mm-player-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm-player-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
 }
 .mm-flavor .mm-race { width: 20px; height: 20px; }
-.mm-flavor .mm-league { width: 22px; height: 22px; }
-.mm-flavor .mm-race-name { font-weight: 600; }
-.mm-flavor .mm-rating { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.mm-flavor .mm-league { width: 20px; height: 20px; }
+.mm-flavor .mm-race-name { font-size: 16px; font-weight: 600; }
+.mm-flavor .mm-rating { font-size: 19px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .mm-h2h {
   display: block;
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 14px;
+  text-align: center;
   color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
-.mm-flag { font-size: 15px; line-height: 1; margin-left: 6px; }
-.mm-hero { margin: 2px 0 10px; }
-.mm-name {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-.mm-name .mm-flag { font-size: 22px; margin-left: 8px; vertical-align: 2px; }
-.mm-name-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 14px;
-}
+.mm-flag { font-size: 15px; line-height: 1; }
+.mm-hero { margin: 0 0 10px; }
 .mm-body {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);

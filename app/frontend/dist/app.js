@@ -625,11 +625,6 @@ function fillReady(p, acc) {
     mapThumb.classList.add("hidden");
   }
 
-  $("mmOpp").textContent = oppTag || oppName;
-  const nameFlag = document.createElement("span");
-  nameFlag.className = "mm-flag";
-  nameFlag.textContent = flagOf(opp && opp.country) || flag || "";
-  $("mmOpp").appendChild(nameFlag);
   const oppIsA = !!(p.player_a && opp && p.player_a.user_id === opp.user_id);
   const oppRace = oppIsA ? p.race : p.race_b;
   const oppRating = oppIsA ? p.rating_a : p.rating_b;
@@ -638,32 +633,45 @@ function fillReady(p, acc) {
   const myRace = oppIsA ? p.race_b : p.race;
   const myRating = oppIsA ? p.rating_b : p.rating_a;
   const myLeague = oppIsA ? p.league_b : p.league_a;
-  const vsLine = (r, rating, league) => {
+  const playerRow = (name, race, rating, league, country) => {
     const row = document.createElement("div");
-    row.className = "mm-vs-line";
-    const icon = raceImg(r);
-    if (icon) row.appendChild(icon);
-    if (r) {
-      const name = document.createElement("span");
-      name.className = "mm-race-name";
-      name.textContent = r.charAt(0).toUpperCase() + r.slice(1);
-      row.appendChild(name);
+    row.className = "mm-player";
+    const nameEl = document.createElement("div");
+    nameEl.className = "mm-player-name";
+    const glyph = flagOf(country);
+    if (glyph) {
+      const flagEl = document.createElement("span");
+      flagEl.className = "mm-flag";
+      flagEl.textContent = glyph;
+      nameEl.appendChild(flagEl);
     }
-    row.appendChild(leagueImg(league));
+    const nameText = document.createElement("span");
+    nameText.className = "mm-player-name-text";
+    nameText.textContent = name;
+    nameEl.appendChild(nameText);
+    row.appendChild(nameEl);
+    const info = document.createElement("div");
+    info.className = "mm-player-info";
+    const icon = raceImg(race);
+    if (icon) info.appendChild(icon);
+    if (race) {
+      const raceName = document.createElement("span");
+      raceName.className = "mm-race-name";
+      raceName.textContent = race.charAt(0).toUpperCase() + race.slice(1);
+      info.appendChild(raceName);
+    }
+    info.appendChild(leagueImg(league));
     const val = document.createElement("span");
     val.className = "mm-rating";
     val.textContent = rating == null ? "unranked" : String(rating);
-    row.appendChild(val);
+    info.appendChild(val);
+    row.appendChild(info);
     return row;
   };
   const fl = $("mmFlavor");
   fl.textContent = "";
-  fl.appendChild(vsLine(oppRace, oppRating, oppLeague));
-  const vs = document.createElement("div");
-  vs.className = "mm-vs-mid";
-  vs.textContent = "vs";
-  fl.appendChild(vs);
-  fl.appendChild(vsLine(myRace, myRating, myLeague));
+  fl.appendChild(playerRow(oppName, oppRace, oppRating, oppLeague, opp && opp.country));
+  fl.appendChild(playerRow(boot.displayName || boot.name || "You", myRace, myRating, myLeague, null));
 
   const h2h = p.head_to_head;
   const h2hEl = $("mmH2H");
