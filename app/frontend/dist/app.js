@@ -634,6 +634,7 @@ function fillReady(p, acc) {
   if (icon) fl.appendChild(icon);
   if (oppRace) {
     const r = document.createElement("span");
+    r.className = "mm-race-name";
     r.textContent = oppRace.charAt(0).toUpperCase() + oppRace.slice(1);
     fl.appendChild(r);
   }
@@ -650,7 +651,7 @@ function fillReady(p, acc) {
       ? h2h.wins + " - " + h2h.losses + " - " + h2h.draws
       : h2h.wins + " - " + h2h.losses;
     const pct = h2h.win_rate == null ? "" : " (" + Math.round(h2h.win_rate * 100) + "% WR)";
-    h2hEl.textContent = "Record " + score + pct;
+    h2hEl.textContent = score + pct;
     h2hEl.classList.remove("hidden");
   } else {
     h2hEl.textContent = "";
@@ -668,7 +669,7 @@ function fillReady(p, acc) {
     ? [
         "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
         "Custom \u2192 Melee \u2192 " + mapName + " \u2192 Create with Mod \u2192 StarLance.",
-        "Invite " + inviteTarget + ", then press Start.",
+        "Invite " + inviteTarget + " (find them in the ingame StarLance chat), then press Start.",
       ]
     : [
         "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
