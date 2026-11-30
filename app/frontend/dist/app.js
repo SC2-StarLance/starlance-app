@@ -626,6 +626,7 @@ function fillReady(p, acc) {
   }
 
   const oppIsA = !!(p.player_a && opp && p.player_a.user_id === opp.user_id);
+  const me = oppIsA ? p.player_b : p.player_a;
   const oppRace = oppIsA ? p.race : p.race_b;
   const oppRating = oppIsA ? p.rating_a : p.rating_b;
   const oppLeague = oppIsA ? p.league_a : p.league_b;
@@ -671,7 +672,7 @@ function fillReady(p, acc) {
   const fl = $("mmFlavor");
   fl.textContent = "";
   fl.appendChild(playerRow(oppName, oppRace, oppRating, oppLeague, opp && opp.country));
-  fl.appendChild(playerRow(boot.displayName || boot.name || "You", myRace, myRating, myLeague, null));
+  fl.appendChild(playerRow(boot.displayName || boot.name || "You", myRace, myRating, myLeague, me && me.country));
 
   const h2h = p.head_to_head;
   const h2hEl = $("mmH2H");
@@ -694,13 +695,8 @@ function fillReady(p, acc) {
   const hostTarget = hostTag || hostName || oppName;
   const regionText = (flag ? flag + " " : "") + (REGION_SERVER[code] || code || "");
   $("mmVerdict").textContent = iHost ? "YOU HOST" : "YOU GET INVITED";
-  if (regionText) {
-    const reg = document.createElement("span");
-    reg.className = "mm-verdict-region";
-    reg.textContent = regionText;
-    $("mmVerdict").appendChild(reg);
-  }
   $("mmVerdict").classList.toggle("join", !iHost);
+  $("mmMapRegion").textContent = regionText;
   const steps = iHost
     ? [
         "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
