@@ -50,7 +50,9 @@ type WindowService struct {
 // queue for.
 type Bootstrap struct {
 	LoggedIn        bool                `json:"loggedIn"`
+	ID              string              `json:"id"`
 	Name            string              `json:"name"`
+	DisplayName     string              `json:"displayName"`
 	Regions         []string            `json:"regions"`
 	Folders         []string            `json:"folders"`
 	StartWithSystem bool                `json:"startWithSystem"`
@@ -247,6 +249,7 @@ func (s *WindowService) Bootstrap() (Bootstrap, error) {
 	var me struct {
 		ID              string   `json:"id"`
 		Name            string   `json:"name"`
+		DisplayName     string   `json:"display_name"`
 		VerifiedRegions []string `json:"verified_regions"`
 		ReplaysPublic   *bool    `json:"replays_public"`
 		Books           []struct {
@@ -271,7 +274,9 @@ func (s *WindowService) Bootstrap() (Bootstrap, error) {
 		}
 		return out, err
 	}
+	out.ID = me.ID
 	out.Name = me.Name
+	out.DisplayName = me.DisplayName
 	out.Regions = orderRegions(me.VerifiedRegions)
 	if me.ReplaysPublic != nil {
 		out.ReplaysPublic = *me.ReplaysPublic

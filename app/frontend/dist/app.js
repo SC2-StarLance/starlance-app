@@ -475,7 +475,10 @@ function leagueImg(league) {
 }
 function opponentOf(p) {
   if (!p || !p.player_a || !p.player_b) return null;
-  return p.player_a.name === boot.name ? p.player_b : p.player_a;
+  const mine = boot.id
+    ? p.player_a.user_id === boot.id
+    : p.player_a.name === boot.name;
+  return mine ? p.player_b : p.player_a;
 }
 
 // One overlay owns the whole match moment: accept first (no opponent name,
@@ -583,9 +586,15 @@ const REGION_SERVER = { US: "Americas", EU: "Europe", KR: "Korea" };
 
 function fillReady(p, acc) {
   const opp = opponentOf(p);
-  const oppName = (opp && opp.name) || p.opponent_name || "your opponent";
-  const hostName = (p.host && p.host.name) || "";
-  const iHost = !!(hostName && boot.name && hostName === boot.name);
+  const oppName = (opp && (opp.display_name || opp.name)) || p.opponent_name || "your opponent";
+  const oppTag = (opp && opp.battletag) || "";
+  const hostName = (p.host && (p.host.display_name || p.host.name)) || "";
+  const hostTag = (p.host && p.host.battletag) || "";
+  const iHost = !!(p.host && boot.id && p.host.user_id === boot.id);
+  const mePlayer = p.player_a && boot.id && p.player_a.user_id === boot.id
+    ? p.player_a
+    : (p.player_b && boot.id && p.player_b.user_id === boot.id ? p.player_b : null);
+  const meTag = (mePlayer && mePlayer.battletag) || "";
   const map = p.map || {};
   const realMapName = acc.map_name || map.name || "";
   const mapName = realMapName || "the drafted map";
@@ -615,11 +624,16 @@ function fillReady(p, acc) {
 
   const oppRow = $("mmOpp").closest(".mm-fact");
   if (oppRow) oppRow.classList.add("opp");
-  $("mmOpp").textContent = oppName;
+  $("mmOpp").textContent = oppTag || oppName;
   const nameFlag = document.createElement("span");
   nameFlag.className = "mm-flag";
   nameFlag.textContent = flagOf(opp && opp.country) || flag || "";
   $("mmOpp").appendChild(nameFlag);
+  const meRow = $("mmMe") ? $("mmMe").closest(".mm-fact") : null;
+  if ($("mmMe")) {
+    $("mmMe").textContent = meTag;
+    if (meRow) meRow.classList.toggle("hidden", !meTag);
+  }
   const oppIsA = !!(p.player_a && opp && p.player_a.user_id === opp.user_id);
   const oppRace = oppIsA ? p.race : p.race_b;
   const oppRating = oppIsA ? p.rating_a : p.rating_b;
@@ -659,19 +673,21 @@ function fillReady(p, acc) {
   if (needsChannel) $("mmChanRegion").textContent = server;
   $("mmVerdict").textContent = iHost ? "YOU HOST" : "WAIT FOR THE INVITE";
   $("mmVerdict").classList.toggle("join", !iHost);
+  const inviteTarget = oppTag || oppName;
+  const hostTarget = hostTag || hostName || oppName;
   $("mmLead").textContent = iHost
-    ? "Create the lobby and invite " + oppName + "."
-    : (hostName || oppName) + " is creating the lobby.";
+    ? "Create the lobby and invite " + inviteTarget + "."
+    : hostTarget + " is creating the lobby.";
 
   const steps = iHost
     ? [
         "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
         "Custom \u2192 Melee \u2192 " + mapName + " \u2192 Create with Mod \u2192 StarLance.",
-        "Invite " + oppName + ", then press Start.",
+        "Invite " + inviteTarget + ", then press Start.",
       ]
     : [
         "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
-        "Accept the invite from " + (hostName || oppName) + ".",
+        "Accept the invite from " + hostTarget + ".",
         "Pick your race and wait for the host to start.",
       ];
   const ol = $("mmSteps");
@@ -925,7 +941,7 @@ function renderTrend(host, points, W, H) {
 }
 
 function renderSettings() {
-  $("setName").textContent = boot.loggedIn ? boot.name || "Logged in" : "Not logged in";
+  $("setName").textContent = boot.loggedIn ? boot.displayName || boot.name || "Logged in" : "Not logged in";
   let wins = 0, losses = 0;
   for (const s of Object.values(boot.stats || {})) {
     wins += s.wins || 0;
@@ -1106,7 +1122,7 @@ function renderChannelHint() {
 
 function renderWho() {
   renderChannelHint();
-  $("player").textContent = boot.loggedIn ? boot.name || "Logged in" : "Not logged in";
+  $("player").textContent = boot.loggedIn ? boot.displayName || boot.name || "Logged in" : "Not logged in";
   $("dot").classList.toggle("on", !!boot.loggedIn);
 }
 
