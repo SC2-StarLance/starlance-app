@@ -666,14 +666,14 @@ function fillReady(p, acc) {
   $("mmVerdict").classList.toggle("join", !iHost);
   const steps = iHost
     ? [
-        "Open StarCraft II on the " + server + " server.",
-        "Create a lobby" + (realMapName ? " on " + realMapName : "") + " with the StarLance mod.",
+        "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
+        "Custom \u2192 Melee \u2192 " + mapName + " \u2192 Create with Mod \u2192 StarLance.",
         "Invite " + inviteTarget + ", then press Start.",
       ]
     : [
-        "Open StarCraft II on the " + server + " server.",
-        "Accept the invite.",
-        "Pick your race and get ready.",
+        "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
+        "Accept the invite from " + hostTarget + ".",
+        "Pick your race and wait for the host to start.",
       ];
   const ol = $("mmSteps");
   ol.textContent = "";
