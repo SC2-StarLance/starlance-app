@@ -1003,7 +1003,7 @@ h2 {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--soft);
@@ -1194,11 +1194,11 @@ h2 {
   align-items: center;
   gap: 8px;
   margin-top: 0;
-  font-size: 14px;
+  font-size: 17px;
   color: var(--soft);
 }
-.mm-flavor .mm-race { width: 16px; height: 16px; }
-.mm-flavor .mm-league { width: 18px; height: 18px; }
+.mm-flavor .mm-race { width: 18px; height: 18px; }
+.mm-flavor .mm-league { width: 20px; height: 20px; }
 .mm-flavor .mm-race-name { font-weight: 600; }
 .mm-flavor .mm-rating { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .mm-h2h {
@@ -1272,7 +1272,7 @@ h2 {
 .mm-status { margin: 0; }
 .mm-verdict {
   margin: 0;
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--ice);

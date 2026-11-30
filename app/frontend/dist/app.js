@@ -672,7 +672,7 @@ function fillReady(p, acc) {
   if (needsChannel) $("mmChanRegion").textContent = server;
   const inviteTarget = oppTag || oppName;
   const hostTarget = hostTag || hostName || oppName;
-  $("mmVerdict").textContent = iHost ? "You're hosting" : "Waiting for " + hostTarget;
+  $("mmVerdict").textContent = iHost ? "You host" : "You get invited";
   $("mmVerdict").classList.toggle("join", !iHost);
   const steps = iHost
     ? [
