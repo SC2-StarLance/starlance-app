@@ -481,6 +481,13 @@ function opponentOf(p) {
   return mine ? p.player_b : p.player_a;
 }
 
+// The name portion of a BattleTag, without the #1234 discriminator. The
+// discriminator is owner-only; opponent and host lines show the name people
+// see in the StarLance channel.
+function bnetName(tag) {
+  return (tag || "").replace(/#\d+$/, "");
+}
+
 // One overlay owns the whole match moment: accept first (no opponent name,
 // because nobody has agreed to play yet), then the instructions once both
 // sides accepted. Region, map and host are the three facts that decide what
@@ -587,9 +594,9 @@ const REGION_SERVER = { US: "Americas", EU: "Europe", KR: "Korea" };
 function fillReady(p, acc) {
   const opp = opponentOf(p);
   const oppName = (opp && (opp.display_name || opp.name)) || p.opponent_name || "your opponent";
-  const oppTag = (opp && opp.battletag) || "";
+  const oppTag = bnetName(opp && opp.battletag);
   const hostName = (p.host && (p.host.display_name || p.host.name)) || "";
-  const hostTag = (p.host && p.host.battletag) || "";
+  const hostTag = bnetName(p.host && p.host.battletag);
   const iHost = !!(p.host && boot.id && p.host.user_id === boot.id);
   const map = p.map || {};
   const realMapName = acc.map_name || map.name || "";
