@@ -603,19 +603,27 @@ function fillReady(p, acc) {
   const flag = REGION_FLAG[code] || "";
   const server = REGION_SERVER[code] || code || "your region";
 
-  $("mmRegion").textContent = (flag ? flag + " " : "") + (code || "-");
+  $("mmRegion").textContent = (flag ? flag + " " : "") + (REGION_SERVER[code] || code || "-");
   $("mmMap").textContent = mapName;
   state.mapName = realMapName;
   $("mmMapCopy").classList.toggle("hidden", !realMapName);
 
   const bg = $("mmBg");
+  const mapImg = $("mmMapImg");
+  const mapThumb = $("mmMapThumb");
   if (map.image_url) {
     const src = map.image_url.startsWith("http") ? map.image_url : SITE + map.image_url;
     bg.style.backgroundImage = 'url("' + src + '")';
     bg.classList.remove("hidden");
+    mapImg.src = src;
+    mapImg.alt = realMapName || "Map";
+    mapThumb.classList.remove("hidden");
   } else {
     bg.style.backgroundImage = "";
     bg.classList.add("hidden");
+    mapImg.removeAttribute("src");
+    mapImg.alt = "";
+    mapThumb.classList.add("hidden");
   }
 
   $("mmOpp").textContent = oppTag || oppName;

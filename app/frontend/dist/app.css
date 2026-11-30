@@ -1205,11 +1205,18 @@ h2 {
   justify-content: space-between;
   gap: 4px 14px;
 }
+.mm-meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+}
 .mm-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 14px;
+  min-width: 0;
 }
 .mm-tag {
   display: inline-flex;
@@ -1259,21 +1266,23 @@ h2 {
   color: var(--text, #e8eef7);
 }
 .mm-map {
-  margin: 0 0 8px;
+  flex: 0 0 auto;
+  width: 132px;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--edge);
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--panel-2);
 }
 .mm-map img {
   display: block;
   width: 100%;
-  height: clamp(150px, 28vh, 260px);
+  height: 100%;
   object-fit: cover;
 }
 .mm-ready .btn.primary { width: 100%; }
 @media (max-height: 700px) {
-  .mm-map img { height: clamp(130px, 24vh, 220px); }
+  .mm-map { width: 116px; }
 }
 
 .updating {
