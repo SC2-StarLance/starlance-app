@@ -1182,11 +1182,51 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .mm-flag { font-size: 15px; line-height: 1; margin-left: 6px; }
-.mm-verdict {
-  margin: 8px 0 2px;
-  font-size: 24px;
+.mm-hero { margin: 2px 0 12px; }
+.mm-name {
+  font-size: 30px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.mm-name .mm-flag { font-size: 22px; margin-left: 8px; vertical-align: 2px; }
+.mm-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 6px;
+}
+.mm-sub .mm-flavor,
+.mm-sub .mm-h2h { margin-top: 0; }
+.mm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.mm-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--panel-2);
+}
+.mm-tag .k {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mm-tag .v { font-size: 13px; font-weight: 700; color: var(--text); }
+.mm-status { margin: 0 0 8px; }
+.mm-verdict {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   color: var(--ice);
 }
 .mm-verdict.join { color: var(--soft); }
@@ -1194,6 +1234,12 @@ h2 {
   margin: 0 0 8px;
   font-size: 13px;
   font-weight: 600;
+}
+.mm-done {
+  display: block;
+  margin-left: auto;
+  padding: 6px 14px;
+  font-size: 12.5px;
 }
 .mm-steps {
   margin: 0 0 10px;

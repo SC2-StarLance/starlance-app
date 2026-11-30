@@ -535,8 +535,6 @@ function renderMatchModal(p) {
     // draft is confirmed.
     $("mmMap").textContent = "";
     $("mmMapCopy").classList.add("hidden");
-    $("mmMapImg").removeAttribute("src");
-    $("mmMapImg").classList.add("hidden");
     $("mmBg").style.backgroundImage = "";
     $("mmBg").classList.add("hidden");
     state.mapName = "";
@@ -566,7 +564,7 @@ function paintStage(stage) {
     ? "Unfair Match Warning"
     : (mmMode ? mmMode + " Match" : "Match found");
   $("mmEyebrow").textContent = stage === "ready" && !mmMode ? "Match ready" : modeEyebrow;
-  $("mmTitle").classList.toggle("hidden", stage === "accept");
+  $("mmTitle").classList.toggle("hidden", stage === "accept" || stage === "ready");
   $("mmTitle").textContent = stage === "accept"
     ? "Accept match"
     : (stage === "waiting" ? "Waiting for your opponent" : "Your game is ready");
@@ -610,23 +608,16 @@ function fillReady(p, acc) {
   state.mapName = realMapName;
   $("mmMapCopy").classList.toggle("hidden", !realMapName);
 
-  const img = $("mmMapImg");
   const bg = $("mmBg");
   if (map.image_url) {
     const src = map.image_url.startsWith("http") ? map.image_url : SITE + map.image_url;
-    img.src = src;
-    img.classList.remove("hidden");
     bg.style.backgroundImage = 'url("' + src + '")';
     bg.classList.remove("hidden");
   } else {
-    img.removeAttribute("src");
-    img.classList.add("hidden");
     bg.style.backgroundImage = "";
     bg.classList.add("hidden");
   }
 
-  const oppRow = $("mmOpp").closest(".mm-fact");
-  if (oppRow) oppRow.classList.add("opp");
   $("mmOpp").textContent = oppTag || oppName;
   const nameFlag = document.createElement("span");
   nameFlag.className = "mm-flag";
@@ -669,24 +660,20 @@ function fillReady(p, acc) {
   const needsChannel = !!(code && !playedRegions.includes(code.toLowerCase()));
   $("mmChan").classList.toggle("hidden", !needsChannel);
   if (needsChannel) $("mmChanRegion").textContent = server;
-  $("mmVerdict").textContent = iHost ? "YOU HOST" : "WAIT FOR THE INVITE";
-  $("mmVerdict").classList.toggle("join", !iHost);
   const inviteTarget = oppTag || oppName;
   const hostTarget = hostTag || hostName || oppName;
-  $("mmLead").textContent = iHost
-    ? "Create the lobby and invite " + inviteTarget + "."
-    : hostTarget + " is creating the lobby.";
-
+  $("mmVerdict").textContent = iHost ? "You're hosting" : "Waiting for " + hostTarget;
+  $("mmVerdict").classList.toggle("join", !iHost);
   const steps = iHost
     ? [
-        "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
-        "Custom \u2192 Melee \u2192 " + mapName + " \u2192 Create with Mod \u2192 StarLance.",
+        "Open StarCraft II on the " + server + " server.",
+        "Create a lobby" + (realMapName ? " on " + realMapName : "") + " with the StarLance mod.",
         "Invite " + inviteTarget + ", then press Start.",
       ]
     : [
-        "Open StarCraft II on the " + (flag ? flag + " " : "") + server + " server.",
-        "Accept the invite from " + hostTarget + ".",
-        "Pick your race and wait for the host to start.",
+        "Open StarCraft II on the " + server + " server.",
+        "Accept the invite.",
+        "Pick your race and get ready.",
       ];
   const ol = $("mmSteps");
   ol.textContent = "";
