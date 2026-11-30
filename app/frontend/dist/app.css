@@ -998,18 +998,6 @@ h2 {
   margin: 0 0 4px;
 }
 .mm-topbar .mm-eyebrow { margin: 0; }
-.mm-region {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--soft);
-  white-space: nowrap;
-}
-.mm-region:empty { display: none; }
 .mm-card.is-mismatch .mm-eyebrow { color: var(--warn); }
 .mm-card.is-mismatch .mm-ring-fill { stroke: var(--warn); }
 .mm-title {
@@ -1191,11 +1179,22 @@ h2 {
 .mm-card > *:not(.mm-bg, .mm-scrim) { position: relative; z-index: 1; }
 .mm-flavor {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
   margin-top: 0;
   font-size: 17px;
   color: var(--soft);
+}
+.mm-flavor .mm-vs-line { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.mm-flavor .mm-vs-mid {
+  align-self: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1;
 }
 .mm-flavor .mm-race { width: 18px; height: 18px; }
 .mm-flavor .mm-league { width: 20px; height: 20px; }
@@ -1278,6 +1277,14 @@ h2 {
   color: var(--ice);
 }
 .mm-verdict.join { color: var(--soft); }
+.mm-verdict-region {
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--soft);
+  white-space: nowrap;
+}
 .mm-lead {
   margin: 0 0 8px;
   font-size: 13px;

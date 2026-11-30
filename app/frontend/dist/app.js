@@ -534,7 +534,6 @@ function renderMatchModal(p) {
     // still on the card, and the accept step must not show it before the
     // draft is confirmed.
     $("mmMap").textContent = "";
-    $("mmRegion").textContent = "";
     $("mmMapCopy").classList.add("hidden");
     $("mmBg").style.backgroundImage = "";
     $("mmBg").classList.add("hidden");
@@ -604,7 +603,6 @@ function fillReady(p, acc) {
   const flag = REGION_FLAG[code] || "";
   const server = REGION_SERVER[code] || code || "your region";
 
-  $("mmRegion").textContent = (flag ? flag + " " : "") + (REGION_SERVER[code] || code || "-");
   $("mmMap").textContent = mapName;
   state.mapName = realMapName;
   $("mmMapCopy").classList.toggle("hidden", !realMapName);
@@ -637,21 +635,35 @@ function fillReady(p, acc) {
   const oppRating = oppIsA ? p.rating_a : p.rating_b;
   const oppLeague = oppIsA ? p.league_a : p.league_b;
 
+  const myRace = oppIsA ? p.race_b : p.race;
+  const myRating = oppIsA ? p.rating_b : p.rating_a;
+  const myLeague = oppIsA ? p.league_b : p.league_a;
+  const vsLine = (r, rating, league) => {
+    const row = document.createElement("div");
+    row.className = "mm-vs-line";
+    const icon = raceImg(r);
+    if (icon) row.appendChild(icon);
+    if (r) {
+      const name = document.createElement("span");
+      name.className = "mm-race-name";
+      name.textContent = r.charAt(0).toUpperCase() + r.slice(1);
+      row.appendChild(name);
+    }
+    row.appendChild(leagueImg(league));
+    const val = document.createElement("span");
+    val.className = "mm-rating";
+    val.textContent = rating == null ? "unranked" : String(rating);
+    row.appendChild(val);
+    return row;
+  };
   const fl = $("mmFlavor");
   fl.textContent = "";
-  const icon = raceImg(oppRace);
-  if (icon) fl.appendChild(icon);
-  if (oppRace) {
-    const r = document.createElement("span");
-    r.className = "mm-race-name";
-    r.textContent = oppRace.charAt(0).toUpperCase() + oppRace.slice(1);
-    fl.appendChild(r);
-  }
-  fl.appendChild(leagueImg(oppLeague));
-  const rt = document.createElement("span");
-  rt.className = "mm-rating";
-  rt.textContent = oppRating == null ? "unranked" : String(oppRating);
-  fl.appendChild(rt);
+  fl.appendChild(vsLine(oppRace, oppRating, oppLeague));
+  const vs = document.createElement("div");
+  vs.className = "mm-vs-mid";
+  vs.textContent = "vs";
+  fl.appendChild(vs);
+  fl.appendChild(vsLine(myRace, myRating, myLeague));
 
   const h2h = p.head_to_head;
   const h2hEl = $("mmH2H");
@@ -672,7 +684,14 @@ function fillReady(p, acc) {
   if (needsChannel) $("mmChanRegion").textContent = server;
   const inviteTarget = oppTag || oppName;
   const hostTarget = hostTag || hostName || oppName;
-  $("mmVerdict").textContent = iHost ? "You host" : "You get invited";
+  const regionText = (flag ? flag + " " : "") + (REGION_SERVER[code] || code || "");
+  $("mmVerdict").textContent = iHost ? "YOU HOST" : "YOU GET INVITED";
+  if (regionText) {
+    const reg = document.createElement("span");
+    reg.className = "mm-verdict-region";
+    reg.textContent = " \u00b7 " + regionText;
+    $("mmVerdict").appendChild(reg);
+  }
   $("mmVerdict").classList.toggle("join", !iHost);
   const steps = iHost
     ? [
