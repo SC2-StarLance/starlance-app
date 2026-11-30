@@ -973,12 +973,12 @@ h2 {
 .mm-card {
   position: relative;
   width: 100%;
-  max-width: min(940px, 92vw);
+  max-width: min(800px, 92vw);
   max-height: 92vh;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 20px 22px 18px;
+  padding: 16px 18px 14px;
   border: 1px solid var(--edge);
   border-radius: 14px;
   background: var(--panel);
@@ -1152,7 +1152,6 @@ h2 {
 .mm-chan code { font-weight: 700; color: var(--ice); }
 .mm-chan .btn { flex: none; padding: 4px 9px; font-size: 11px; }
 .mm-bg {
-  display: none;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1164,7 +1163,6 @@ h2 {
 }
 .mm-card::-webkit-scrollbar { display: none; }
 .mm-scrim {
-  display: none;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1192,9 +1190,9 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .mm-flag { font-size: 15px; line-height: 1; margin-left: 6px; }
-.mm-hero { margin: 2px 0 12px; }
+.mm-hero { margin: 2px 0 10px; }
 .mm-name {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -1209,25 +1207,25 @@ h2 {
 }
 .mm-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 18px;
   align-items: stretch;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
 .mm-main {
   min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 .mm-side {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px;
+  gap: 8px;
+  padding: 10px;
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(5, 9, 15, 0.5);
   min-width: 0;
 }
@@ -1240,7 +1238,7 @@ h2 {
 .mm-side-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px 14px;
+  gap: 6px 12px;
 }
 .mm-fact {
   display: flex;
@@ -1258,7 +1256,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text);
   min-width: 0;
@@ -1269,10 +1267,10 @@ h2 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mm-status { margin: 0 0 8px; }
+.mm-status { margin: 0; }
 .mm-verdict {
   margin: 0;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--ice);
@@ -1286,17 +1284,17 @@ h2 {
 .mm-done {
   display: block;
   align-self: flex-start;
-  padding: 6px 14px;
-  font-size: 12.5px;
+  padding: 5px 12px;
+  font-size: 12px;
 }
 .mm-steps {
-  margin: 0 0 10px;
-  padding-left: 18px;
+  margin: 0;
+  padding-left: 16px;
   display: grid;
-  gap: 5px;
+  gap: 3px;
 }
 .mm-steps li {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--text, #e8eef7);
 }
