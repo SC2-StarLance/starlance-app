@@ -273,28 +273,35 @@
         </div>
         <div class="mm-h2h hidden" id="mmH2H"></div>
       </div>
-      <div class="mm-details">
-        <div class="mm-details-facts">
-          <div class="mm-fact">
-            <span class="k">Region</span>
-            <span class="v" id="mmRegion"></span>
+
+      <div class="mm-body">
+        <div class="mm-main">
+          <div class="mm-status">
+            <p class="mm-verdict" id="mmVerdict"></p>
           </div>
-          <div class="mm-fact">
-            <span class="k">Map</span>
-            <span class="v"><span id="mmMap"></span><button class="copy-icon hidden" id="mmMapCopy" type="button" aria-label="Copy map name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></span>
+          <ol class="mm-steps" id="mmSteps"></ol>
+          <div class="mm-chan hidden" id="mmChan">
+            <span>First game on <span id="mmChanRegion"></span>. In StarCraft II chat, type <code>/join StarLance</code><button class="copy-icon" id="mmChanCopy" type="button" aria-label="Copy /join StarLance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>.</span>
           </div>
         </div>
-        <div class="mm-map hidden" id="mmMapThumb">
-          <img id="mmMapImg" alt="" />
-        </div>
+
+        <aside class="mm-side">
+          <div class="mm-map hidden" id="mmMapThumb">
+            <img id="mmMapImg" alt="" />
+          </div>
+          <div class="mm-side-facts">
+            <div class="mm-fact">
+              <span class="k">Region</span>
+              <span class="v" id="mmRegion"></span>
+            </div>
+            <div class="mm-fact">
+              <span class="k">Map</span>
+              <span class="v"><span id="mmMap"></span><button class="copy-icon hidden" id="mmMapCopy" type="button" aria-label="Copy map name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></span>
+            </div>
+          </div>
+        </aside>
       </div>
-      <div class="mm-status">
-        <p class="mm-verdict" id="mmVerdict"></p>
-      </div>
-      <ol class="mm-steps" id="mmSteps"></ol>
-      <div class="mm-chan hidden" id="mmChan">
-        <span>First game on <span id="mmChanRegion"></span>. In StarCraft II chat, type <code>/join StarLance</code><button class="copy-icon" id="mmChanCopy" type="button" aria-label="Copy /join StarLance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>.</span>
-      </div>
+
       <button class="btn ghost mm-done" id="mmDone">Close</button>
     </div>
   </div>

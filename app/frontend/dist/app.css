@@ -978,7 +978,7 @@ h2 {
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 16px 18px 14px;
+  padding: 20px 22px 18px;
   border: 1px solid var(--edge);
   border-radius: 14px;
   background: var(--panel);
@@ -1152,6 +1152,7 @@ h2 {
 .mm-chan code { font-weight: 700; color: var(--ice); }
 .mm-chan .btn { flex: none; padding: 4px 9px; font-size: 11px; }
 .mm-bg {
+  display: none;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1163,6 +1164,7 @@ h2 {
 }
 .mm-card::-webkit-scrollbar { display: none; }
 .mm-scrim {
+  display: none;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1205,21 +1207,34 @@ h2 {
   justify-content: space-between;
   gap: 4px 14px;
 }
-.mm-details {
+.mm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin: 0 0 14px;
+}
+.mm-main { min-width: 0; }
+.mm-side {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  margin: 0 0 18px;
-  padding: 14px 16px;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
-  background: rgba(5, 9, 15, 0.55);
-}
-.mm-details-facts {
-  flex: 1 1 auto;
-  display: flex;
-  gap: 40px;
+  background: rgba(5, 9, 15, 0.5);
   min-width: 0;
+}
+.mm-side .mm-map {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+.mm-side-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
 }
 .mm-fact {
   display: flex;
@@ -1237,7 +1252,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
   min-width: 0;
@@ -1247,13 +1262,6 @@ h2 {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.mm-details .mm-map {
-  flex: 0 0 240px;
-  width: 240px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: transparent;
 }
 .mm-status { margin: 0 0 8px; }
 .mm-verdict {
@@ -1301,8 +1309,8 @@ h2 {
   object-fit: cover;
 }
 .mm-ready .btn.primary { width: 100%; }
-@media (max-height: 700px) {
-  .mm-details .mm-map { flex-basis: 190px; width: 190px; }
+@media (max-width: 720px) {
+  .mm-body { grid-template-columns: 1fr; }
 }
 
 .updating {
