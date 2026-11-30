@@ -534,6 +534,7 @@ function renderMatchModal(p) {
     // still on the card, and the accept step must not show it before the
     // draft is confirmed.
     $("mmMap").textContent = "";
+    $("mmRegion").textContent = "";
     $("mmMapCopy").classList.add("hidden");
     $("mmBg").style.backgroundImage = "";
     $("mmBg").classList.add("hidden");

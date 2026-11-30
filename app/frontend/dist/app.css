@@ -991,6 +991,25 @@ h2 {
   text-transform: uppercase;
   color: var(--ice);
 }
+.mm-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 0 4px;
+}
+.mm-topbar .mm-eyebrow { margin: 0; }
+.mm-region {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.mm-region:empty { display: none; }
 .mm-card.is-mismatch .mm-eyebrow { color: var(--warn); }
 .mm-card.is-mismatch .mm-ring-fill { stroke: var(--warn); }
 .mm-title {
@@ -1235,37 +1254,20 @@ h2 {
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: transparent;
 }
-.mm-side-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 12px;
-}
-.mm-fact {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.mm-fact .k {
-  margin-bottom: 3px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.mm-fact .v {
+.mm-map-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text);
+  gap: 6px;
   min-width: 0;
 }
-.mm-fact .v > span:first-child {
+.mm-map-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
 }
 .mm-status { margin: 0; }
 .mm-verdict {

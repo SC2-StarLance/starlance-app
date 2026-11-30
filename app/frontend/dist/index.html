@@ -252,7 +252,10 @@
   <div class="mm-card" id="mmCard">
     <div class="mm-bg" id="mmBg" aria-hidden="true"></div>
     <div class="mm-scrim" aria-hidden="true"></div>
-    <p class="mm-eyebrow" id="mmEyebrow">Match found</p>
+    <div class="mm-topbar">
+      <p class="mm-eyebrow" id="mmEyebrow">Match found</p>
+      <span class="mm-region" id="mmRegion"></span>
+    </div>
     <h2 class="mm-title" id="mmTitle">Accept match</h2>
     <div class="mm-timer" id="mmTimer">
       <svg class="mm-ring" viewBox="0 0 160 160" aria-hidden="true">
@@ -287,18 +290,12 @@
         </div>
 
         <aside class="mm-side">
+          <div class="mm-map-head">
+            <span class="mm-map-name" id="mmMap"></span>
+            <button class="copy-icon hidden" id="mmMapCopy" type="button" aria-label="Copy map name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+          </div>
           <div class="mm-map hidden" id="mmMapThumb">
             <img id="mmMapImg" alt="" />
-          </div>
-          <div class="mm-side-facts">
-            <div class="mm-fact">
-              <span class="k">Region</span>
-              <span class="v" id="mmRegion"></span>
-            </div>
-            <div class="mm-fact">
-              <span class="k">Map</span>
-              <span class="v"><span id="mmMap"></span><button class="copy-icon hidden" id="mmMapCopy" type="button" aria-label="Copy map name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></span>
-            </div>
           </div>
         </aside>
       </div>
