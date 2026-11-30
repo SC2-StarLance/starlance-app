@@ -973,8 +973,8 @@ h2 {
 .mm-card {
   position: relative;
   width: 100%;
-  max-width: 540px;
-  max-height: 86vh;
+  max-width: min(940px, 92vw);
+  max-height: 92vh;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -1205,12 +1205,21 @@ h2 {
   justify-content: space-between;
   gap: 4px 14px;
 }
-.mm-meta-row {
+.mm-details {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0 0 14px;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(5, 9, 15, 0.55);
+}
+.mm-details-facts {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 40px;
+  min-width: 0;
 }
 .mm-fact {
   display: flex;
@@ -1218,7 +1227,7 @@ h2 {
   min-width: 0;
 }
 .mm-fact .k {
-  margin-bottom: 2px;
+  margin-bottom: 3px;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1227,23 +1236,25 @@ h2 {
 .mm-fact .v {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 8px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   min-width: 0;
 }
-.mm-fact-map {
-  flex: 0 0 auto;
-  width: 160px;
-}
-.mm-fact-map .v > span {
+.mm-fact .v > span:first-child {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mm-fact-map .mm-map { margin-top: 6px; }
+.mm-details .mm-map {
+  flex: 0 0 240px;
+  width: 240px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
 .mm-status { margin: 0 0 8px; }
 .mm-verdict {
   margin: 0;
@@ -1291,7 +1302,7 @@ h2 {
 }
 .mm-ready .btn.primary { width: 100%; }
 @media (max-height: 700px) {
-  .mm-fact-map { width: 140px; }
+  .mm-details .mm-map { flex-basis: 190px; width: 190px; }
 }
 
 .updating {
