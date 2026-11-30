@@ -18,5 +18,6 @@ bin/
 /app/frontend/dist/leagues/
 /app/frontend/dist/races/
 /app/frontend/dist/bg.jpg
+/app/frontend/dist/battlenet.svg
 /starlance-app
 /starlance-app.exe

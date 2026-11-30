@@ -1,7 +1,7 @@
 # Artwork downloaded by tools/fetchassets from the public assets repository.
 # Update the commit and hashes together when the artwork changes.
 repo SC2-StarLance/starlance-assets
-commit 4d9f51e9f6a71617e4ebe1da416cc6f2794da33b
+commit d21b069ebb7e3a7d6f3099738fc82599423b4dcb
 38f97c99b9a4bdb29c683efda33a5b989149ccbd4cbeb0abc2ef534c666e38b9  leagues/bronze.png
 727b07e140e0218d9609f0ca91068c0504fa7e1fb4deb61017dfe0be0b258a71  leagues/diamond.png
 5ae4127f4d83a805f3938d5df108226b8e7c565d0c31b1b58ffcfb500ac28872  leagues/gold.png
@@ -54,3 +54,4 @@ a47a485b43bef42ec02abe4c69f7acf6951fd985d26674fdf3e01f4d9d776282  leagues/unrank
 d68284599bfb8399fe256a464cb0d4c41b53052c743069b7bd33cfe780bb4f0a  races/terran.png
 93eecb9ad2d9826b8d539eee81fb0ff3df7aac4f768ce2f6fa1ad0bcddaf976f  races/zerg.png
 b3f4ce3735c00cd23866dc0a526b1a674cdbdcd9f7c30dae6b82c56af24b0ae3  bg.jpg
+cff6293169f2702252a3193880df2d1ac2c258e718bf7b4b05b056eda347d58f  battlenet.svg

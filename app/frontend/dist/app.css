@@ -427,6 +427,13 @@ h2 {
 
 .btn.wide { width: 100%; }
 .btn.primary.wide { margin-top: 6px; }
+.btn.with-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn .btn-ico { width: 16px; height: 16px; flex: none; }
 
 .btn.ghost {
   border-color: var(--edge);

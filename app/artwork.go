@@ -7,5 +7,5 @@ import "embed"
 // plain `go build` fail with a useful message instead of producing a window with
 // missing images.
 //
-//go:embed frontend/dist/leagues/*.png frontend/dist/races/*.png frontend/dist/bg.jpg
+//go:embed frontend/dist/leagues/*.png frontend/dist/races/*.png frontend/dist/bg.jpg frontend/dist/battlenet.svg
 var artwork embed.FS
